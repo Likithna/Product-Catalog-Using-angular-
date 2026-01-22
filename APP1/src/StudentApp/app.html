@@ -1,0 +1,48 @@
+<div class="container mt-4">
+  <h2 class="text-color">Student Grades</h2>
+
+  <div class="mb-3">
+    <label for="filter" class="form-label">Filtr by:</label>
+    <select id="filter" class="form-select" [(ngModel)]="filter" (change)="applyFilter()">
+      <option value="all">All Students</option>
+      <option value="passed">Passed</option>
+      <option value="failed">Failed</option>
+    </select>
+  </div>
+  <div class="mb-3">
+    <label for="sort" class="form-label">Sort by:</label>
+    <button class="btn btn-primary" (click)="sortAsc=!sortAsc">
+      {{ sortAsc ? 'Sort Decending' : 'Ascending' }}
+    </button>
+  </div>
+  <br>
+  <div *ngIf="filteredStudents.length == 0" class="alert alert-danger">
+    No students found.
+  </div>
+  <table *ngIf="filteredStudents.length > 0" class="table table-bordered">
+    <thead class="table-light">
+      <tr>
+        <th>Name</th>
+        <th>Subject</th>
+        <th>Grade</th>
+        <th>Result</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let student of filteredStudents">
+        <td>{{ student.name | uppercase }}</td>
+        <td>{{ student.subject | lowercase }}</td>
+          <td [ngClass]="{'pass': student.grade >= 50, 'fail': student.grade < 50}" [ngStyle]="{'color': student.grade < 50 ? 'red' : 'green'}">
+            {{ student.grade }}
+        </td>
+
+        <td [ngSwitch]="'getGradeCategory(student.grade)">
+          <span *ngSwitchCase="'distinction'" class="text-success">Distinction</span>
+          <span *ngSwitchCase="'first'" class="text-warning">First</span>
+          <span *ngSwitchCase="'second'" class="text-info">Second</span>
+          <span *ngSwitchCase="'pass'" class="text-primary">Pass</span>
+          <span *ngSwitchCase="'fail'" class="text-danger">Fail</span>
+        </td>
+      </tr>
+    </tbody>
+</div>
