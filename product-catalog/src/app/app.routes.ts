@@ -1,11 +1,30 @@
 import { Routes } from '@angular/router';
 
-import { ProductListComponent } from './components/product-list/product-list.component';
-import { ProductDetailComponent } from './components/product-detail/product-detail.component';
-import { ShoppingCartComponent } from './components/shopping-cart/shopping-cart.component';
-
 export const routes: Routes = [
-  { path: '', component: ProductListComponent },
-  { path: 'product/:id', component: ProductDetailComponent },
-  { path: 'cart', component: ShoppingCartComponent }
+  {
+    path: '',
+    loadComponent: () =>
+      import('./components/product-list/product-list.component').then(m => m.ProductListComponent)
+  },
+  {
+    path: 'product/:id',
+    loadComponent: () =>
+      import('./components/product-detail/product-detail.component').then(m => m.ProductDetailComponent)
+  },
+  {
+    path: 'cart',
+    loadComponent: () =>
+      import('./components/shopping-cart/shopping-cart.component').then(m => m.ShoppingCartComponent)
+  },
+  {
+    path: 'admin/add-product',
+    loadComponent: () =>
+      import('./components/admin-product/admin-product.component').then(m => m.AdminProductComponent)
+  },
+  {
+    path: 'checkout',
+    loadComponent: () =>
+      import('./components/checkout/checkout.component').then(m => m.CheckoutComponent)
+  },
+  { path: '**', redirectTo: '' }
 ];

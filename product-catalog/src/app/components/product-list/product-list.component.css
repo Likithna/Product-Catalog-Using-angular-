@@ -1,66 +1,59 @@
+.hero {
+  max-width: 1200px;
+  margin: 26px auto 18px;
+  padding: 30px;
+  animation: floatIn 0.6s ease both;
+}
+
+.eyebrow {
+  margin: 0 0 8px;
+  font-size: 12px;
+  letter-spacing: 0.2em;
+  color: #80ffdb;
+}
+
 .grid {
   max-width: 1200px;
-  margin: 60px auto;
+  margin: 14px auto 70px;
   padding: 0 24px;
 
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-  gap: 40px;
+  gap: 20px;
 }
 
-/* Product Card */
-.product-card {
-  background-color: #ffffff;
-  border-radius: 22px;
-  padding: 24px 20px 28px;
-
-  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
-
+.filters {
+  max-width: 1200px;
+  margin: 0 auto 0;
+  padding: 16px 20px 2px;
   display: flex;
-  flex-direction: column;
-  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  animation: floatIn 0.75s ease both;
 }
 
-.product-card:hover {
-  transform: translateY(-6px);
-  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.12);
+mat-form-field {
+  min-width: 220px;
+  flex: 1;
 }
 
-/* Image */
-.product-card img {
-  width: 100%;
-  max-width: 220px;
-  height: 180px;
-  object-fit: contain;
-  margin-bottom: 24px;
+.result-meta {
+  max-width: 1200px;
+  margin: 14px auto 8px;
+  padding: 0 24px;
+  color: #bfcae8;
 }
 
-/* Title */
-.product-card mat-card-title {
-  font-size: 18px;
-  font-weight: 600;
-  text-align: center;
-  margin-bottom: 6px;
+.count {
+  color: #80ffdb;
+  font-weight: 700;
 }
 
-/* Price */
-.price {
-  font-size: 16px;
-  font-weight: 500;
-  color: #0071e3; /* Apple blue */
-  margin-bottom: 18px;
-}
-
-/* Buttons */
-mat-card-actions {
-  display: flex;
-  gap: 14px;
-  justify-content: center;
-}
-
-button {
-  border-radius: 999px;
-  padding: 6px 18px;
-  font-size: 14px;
+@media (max-width: 700px) {
+  .hero,
+  .filters,
+  .grid {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
 }

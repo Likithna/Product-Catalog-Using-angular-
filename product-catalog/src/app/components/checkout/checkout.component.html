@@ -1,0 +1,49 @@
+<mat-card class="checkout-card">
+  <h2>Checkout (Reactive Form)</h2>
+
+  <form [formGroup]="checkoutForm" (ngSubmit)="submit()">
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Full Name</mat-label>
+      <input matInput formControlName="fullName" />
+      @if (checkoutForm.controls.fullName.hasError('required') && checkoutForm.controls.fullName.touched) {
+        <mat-error>Name is required</mat-error>
+      }
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Email</mat-label>
+      <input matInput formControlName="email" />
+      @if (checkoutForm.controls.email.hasError('required') && checkoutForm.controls.email.touched) {
+        <mat-error>Email is required</mat-error>
+      }
+      @if (checkoutForm.controls.email.hasError('email') && checkoutForm.controls.email.touched) {
+        <mat-error>Enter a valid email</mat-error>
+      }
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Phone</mat-label>
+      <input matInput formControlName="phone" />
+      @if (checkoutForm.controls.phone.hasError('required') && checkoutForm.controls.phone.touched) {
+        <mat-error>Phone is required</mat-error>
+      }
+      @if (checkoutForm.controls.phone.hasError('pattern') && checkoutForm.controls.phone.touched) {
+        <mat-error>Enter a valid 10-digit phone</mat-error>
+      }
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="full-width address-field">
+      <mat-label>Address</mat-label>
+      <textarea matInput rows="2" maxlength="100" formControlName="address"></textarea>
+      <mat-hint align="end">{{ checkoutForm.controls.address.value?.length || 0 }}/100</mat-hint>
+      @if (checkoutForm.controls.address.hasError('required') && checkoutForm.controls.address.touched) {
+        <mat-error>Address is required</mat-error>
+      }
+      @if (checkoutForm.controls.address.hasError('maxlength') && checkoutForm.controls.address.touched) {
+        <mat-error>Address cannot exceed 100 characters</mat-error>
+      }
+    </mat-form-field>
+
+    <button mat-flat-button color="primary" [disabled]="checkoutForm.invalid">Place Order</button>
+  </form>
+</mat-card>

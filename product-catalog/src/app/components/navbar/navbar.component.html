@@ -1,6 +1,15 @@
-<mat-toolbar color="primary">
-  <span>🛒 ShopEasy</span>
+<mat-toolbar>
+  <div class="brand">
+    <span class="logo-dot"></span>
+    <span class="brand-text">ShopPulse</span>
+  </div>
+
   <span class="spacer"></span>
-  <a mat-button routerLink="/">Products</a>
-  <a mat-button routerLink="/cart">Cart</a>
+
+  <a mat-button routerLink="/" routerLinkActive="active-link" [routerLinkActiveOptions]="{ exact: true }">Products</a>
+  <a mat-button routerLink="/admin/add-product" routerLinkActive="active-link">Add Product</a>
+  <a mat-button routerLink="/cart" routerLinkActive="active-link">
+    <mat-icon>shopping_cart</mat-icon>
+    Cart ({{ cartCount$ | async }})
+  </a>
 </mat-toolbar>

@@ -1,0 +1,43 @@
+<mat-card
+  class="product-card"
+  appStockHighlight
+  [stock]="product.stock"
+  [discountPercent]="product.discountPercent"
+  [style.transform]="cardTransform"
+  (mousemove)="onPointerMove($event)"
+  (mouseleave)="onPointerLeave()"
+>
+  <div class="card-top-row">
+    <span class="category-pill">{{ product.category }}</span>
+    <button mat-icon-button class="wish-btn" (click)="toggleLike($event)">
+      <mat-icon>{{ isLiked ? 'favorite' : 'favorite_border' }}</mat-icon>
+    </button>
+  </div>
+
+  <img [src]="product.image" [alt]="product.name" />
+
+  <mat-card-title>{{ product.name }}</mat-card-title>
+  <mat-card-subtitle>Premium Pick</mat-card-subtitle>
+
+  <div class="meta-row">
+    <span class="price">{{ product.price | currency: 'INR' : 'symbol' : '1.0-0' }}</span>
+    @if (product.discountPercent > 0) {
+      <span class="discount">{{ product.discountPercent }}% OFF</span>
+    }
+  </div>
+
+  <div class="release-date">Released: {{ product.releaseDate | date: 'mediumDate' }}</div>
+
+  @if (product.stock <= 0) {
+    <div class="stock-tag">Out of stock</div>
+  } @else {
+    <div class="stock-tag">In stock: {{ product.stock }}</div>
+  }
+
+  <mat-card-actions>
+    <a mat-stroked-button color="primary" [routerLink]="['/product', product.id]">Details</a>
+    <button mat-flat-button color="primary" [disabled]="product.stock <= 0" (click)="onAdd()">
+      Add to Cart
+    </button>
+  </mat-card-actions>
+</mat-card>

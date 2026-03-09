@@ -1,4 +1,4 @@
-<div class="detail-page" *ngIf="product">
+<div class="detail-page" *ngIf="product$ | async as product">
   <div class="detail-card">
 
     <div class="image-wrapper">
@@ -12,12 +12,19 @@
     <div class="info-wrapper">
       <h1>{{ product.name }}</h1>
       <p class="description">{{ product.description }}</p>
-      <p class="price">₹{{ product.price }}</p>
+      <p class="price">{{ product.price | currency: 'INR' : 'symbol' : '1.0-0' }}</p>
+
+      <div class="meta">
+        <div class="chip">Category: {{ product.category }}</div>
+        <div class="chip">Released: {{ product.releaseDate | date: 'mediumDate' }}</div>
+        <div class="chip">Stock: {{ product.stock }}</div>
+      </div>
 
       <button
         mat-flat-button
         color="primary"
-        (click)="addToCart()"
+        (click)="addToCart(product)"
+        [disabled]="product.stock <= 0"
       >
         Add to Cart
       </button>

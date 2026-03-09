@@ -1,0 +1,73 @@
+<mat-card class="admin-card">
+  <h2>Add Product (Template-driven Form)</h2>
+
+  <form #productForm="ngForm" (ngSubmit)="submit(productForm)">
+    <div class="grid">
+      <mat-form-field appearance="outline">
+        <mat-label>Name</mat-label>
+        <input matInput name="name" [(ngModel)]="model.name" required #name="ngModel" />
+        @if (name.invalid && name.touched) {
+          <mat-error>Name is required</mat-error>
+        }
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Category</mat-label>
+        <input matInput name="category" [(ngModel)]="model.category" required #category="ngModel" />
+        @if (category.invalid && category.touched) {
+          <mat-error>Category is required</mat-error>
+        }
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Price</mat-label>
+        <input matInput type="number" name="price" [(ngModel)]="model.price" min="1" max="100000" required #price="ngModel" />
+        @if (price.invalid && price.touched) {
+          <mat-error>Price must be between 1 and 100000</mat-error>
+        }
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Stock</mat-label>
+        <input matInput type="number" name="stock" [(ngModel)]="model.stock" min="0" required #stock="ngModel" />
+        @if (stock.invalid && stock.touched) {
+          <mat-error>Stock is required and cannot be negative</mat-error>
+        }
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Discount %</mat-label>
+        <input matInput type="number" name="discountPercent" [(ngModel)]="model.discountPercent" min="0" max="90" required #discount="ngModel" />
+        @if (discount.invalid && discount.touched) {
+          <mat-error>Discount must be 0 to 90</mat-error>
+        }
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Release Date</mat-label>
+        <input matInput type="date" name="releaseDate" [(ngModel)]="model.releaseDate" required #releaseDate="ngModel" />
+        @if (releaseDate.invalid && releaseDate.touched) {
+          <mat-error>Release date is required</mat-error>
+        }
+      </mat-form-field>
+    </div>
+
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Image URL</mat-label>
+      <input matInput name="image" [(ngModel)]="model.image" required #image="ngModel" />
+      @if (image.invalid && image.touched) {
+        <mat-error>Image URL is required</mat-error>
+      }
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Description</mat-label>
+      <textarea matInput rows="4" name="description" [(ngModel)]="model.description" required #description="ngModel"></textarea>
+      @if (description.invalid && description.touched) {
+        <mat-error>Description is required</mat-error>
+      }
+    </mat-form-field>
+
+    <button mat-flat-button color="primary" [disabled]="productForm.invalid">Save Product</button>
+  </form>
+</mat-card>

@@ -1,0 +1,88 @@
+{
+  "products": [
+    {
+      "id": "7",
+      "name": "Jhootha",
+      "description": "Best jhootha ever made",
+      "price": 1000,
+      "image": "https://m.media-amazon.com/images/I/61uyqhEgl7L._AC_UL320_.jpg",
+      "category": "Shoes",
+      "stock": 15,
+      "discountPercent": 10,
+      "releaseDate": "2026-03-04"
+    },
+    {
+      "id": "32",
+      "name": "Jhootha",
+      "description": "Next level jhootha ",
+      "price": 1500,
+      "image": "https://m.media-amazon.com/images/I/61uyqhEgl7L._AC_UL320_.jpg",
+      "category": "Fashon",
+      "stock": 14,
+      "discountPercent": 5,
+      "releaseDate": "2026-03-04"
+    },
+    {
+      "id": "32",
+      "name": "dasda",
+      "description": " dfndsnfknj",
+      "price": 1,
+      "image": "fmdsanfjds",
+      "category": "fcadsfds",
+      "stock": 2,
+      "discountPercent": 10,
+      "releaseDate": "2026-03-05"
+    },
+    {
+      "id": 32,
+      "name": "Jhootha",
+      "description": "Very nice jhootha must buy",
+      "price": 1500,
+      "image": "https://m.media-amazon.com/images/I/61uyqhEgl7L._AC_UL320_.jpg",
+      "category": "Fashon",
+      "stock": 15,
+      "discountPercent": 15,
+      "releaseDate": "2026-03-09"
+    }
+  ],
+  "orders": [
+    {
+      "id": "ab58",
+      "checkoutData": {
+        "fullName": "Likith N A",
+        "email": "likithna18@gmail.com",
+        "phone": "8431280267",
+        "address": "Nice\n\n\n\n\n\n"
+      },
+      "items": [
+        {
+          "product": {
+            "id": 1,
+            "name": "Wireless Headphones",
+            "description": "Noise cancelling over-ear headphones with deep bass",
+            "price": 2999,
+            "image": "https://images.unsplash.com/photo-1518441313925-77c9c8c2f52a",
+            "category": "Electronics",
+            "stock": 12,
+            "discountPercent": 10,
+            "releaseDate": "2024-07-10"
+          },
+          "quantity": 1
+        }
+      ],
+      "createdAt": "2026-03-04T04:34:06.425Z"
+    },
+    {
+      "id": "728a",
+      "checkoutData": {
+        "fullName": "Liikith",
+        "email": "chintulikithna@gmail.com",
+        "phone": "8431280267",
+        "address": "aihfauihfauihfaufh"
+      },
+      "items": [],
+      "createdAt": "2026-03-04T04:54:34.384Z"
+    }
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
+}

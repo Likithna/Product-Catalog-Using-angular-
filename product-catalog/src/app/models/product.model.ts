@@ -5,4 +5,7 @@ export interface Product {
   price: number;
   image: string;
   category: string;
+  stock: number;
+  discountPercent: number;
+  releaseDate: string;
 }

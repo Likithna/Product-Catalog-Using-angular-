@@ -1,0 +1,37 @@
+.checkout-card {
+  max-width: 700px;
+  margin: 38px auto 70px;
+  padding: 26px;
+  background: linear-gradient(155deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.05));
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 28px;
+  box-shadow: 0 26px 70px rgba(0, 0, 0, 0.38);
+  backdrop-filter: blur(10px);
+  animation: floatIn 0.55s ease both;
+}
+
+h2 {
+  margin: 0 0 18px;
+  font-size: 2rem;
+  letter-spacing: -0.02em;
+}
+
+.full-width {
+  width: 100%;
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.address-field textarea {
+  min-height: 56px;
+  max-height: 80px;
+}
+
+button[mat-flat-button] {
+  align-self: flex-start;
+  margin-top: 8px;
+}

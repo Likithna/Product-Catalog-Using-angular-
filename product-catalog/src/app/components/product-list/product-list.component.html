@@ -1,33 +1,50 @@
-<div class="grid">
-  <mat-card
-    *ngFor="let product of products"
-    class="product-card"
-  >
-    <img
-      [src]="product.image"
-      alt="{{ product.name }}"
-    />
+<section class="hero glass-card">
+  <p class="eyebrow">NEW SEASON COLLECTION</p>
+  <h1 class="section-title">Move Bold. Shop Fast.</h1>
+  <p class="section-subtitle">
+    Explore premium gear with fluid browsing, real-time cart updates, and a checkout flow built for speed.
+  </p>
+</section>
 
-    <mat-card-title>{{ product.name }}</mat-card-title>
+<div class="filters glass-card">
+  <mat-form-field appearance="outline">
+    <mat-label>Search Product</mat-label>
+    <input matInput [(ngModel)]="searchTerm" placeholder="Try: headphones, shoes..." />
+  </mat-form-field>
 
-    <div class="price">₹{{ product.price }}</div>
+  <mat-form-field appearance="outline">
+    <mat-label>Category</mat-label>
+    <mat-select [(ngModel)]="selectedCategory">
+      <mat-option value="all">All Categories</mat-option>
+      @for (category of categories$ | async; track category.id) {
+        <mat-option [value]="category.name">{{ category.name }}</mat-option>
+      }
+    </mat-select>
+  </mat-form-field>
 
-    <mat-card-actions>
-      <button
-        mat-stroked-button
-        color="primary"
-        [routerLink]="['/product', product.id]"
-      >
-        View
-      </button>
-
-      <button
-        mat-flat-button
-        color="primary"
-        (click)="addToCart(product)"
-      >
-        Add
-      </button>
-    </mat-card-actions>
-  </mat-card>
+  <mat-form-field appearance="outline">
+    <mat-label>Sort By</mat-label>
+    <mat-select [(ngModel)]="sortOption">
+      <mat-option value="popular">Most Discounted</mat-option>
+      <mat-option value="priceLow">Price: Low to High</mat-option>
+      <mat-option value="priceHigh">Price: High to Low</mat-option>
+      <mat-option value="newest">Newest Arrivals</mat-option>
+    </mat-select>
+  </mat-form-field>
 </div>
+
+@if (products$ | async; as products) {
+  <div class="result-meta">
+    <p>
+      Showing
+      <span class="count">{{ (products | productFilter: searchTerm : selectedCategory).length }}</span>
+      products curated for you
+    </p>
+  </div>
+
+  <div class="grid">
+    @for (product of getSortedProducts(products | productFilter: searchTerm : selectedCategory); track product.id; let i = $index) {
+      <app-product-card [product]="product" [style.--stagger]="i" (add)="addToCart($event)"></app-product-card>
+    }
+  </div>
+}

@@ -1,45 +1,51 @@
 .cart-container {
   max-width: 900px;
-  margin: 60px auto;
+  margin: 38px auto 70px;
   padding: 40px;
 
-  background: #ffffff;
-  border-radius: 24px;
-  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.1);
+  background: linear-gradient(155deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.04));
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 30px;
+  box-shadow: 0 26px 70px rgba(0, 0, 0, 0.38);
+  backdrop-filter: blur(12px);
+  animation: floatIn 0.55s ease both;
 }
 
-.cart-item {
-  display: flex;
-  align-items: center;
-  gap: 20px;
-  padding: 20px 0;
-  border-bottom: 1px solid #e5e5e7;
+h2 {
+  margin: 0 0 18px;
+  font-size: 2rem;
+  letter-spacing: -0.02em;
 }
 
-.cart-item:last-child {
-  border-bottom: none;
+.empty-msg {
+  color: #b7c3e3;
 }
 
-.cart-item img {
-  width: 90px;
-  height: 90px;
-  object-fit: contain;
+.cart-table {
+  width: 100%;
+  background: rgba(255, 255, 255, 0.03);
+  border-radius: 16px;
+  overflow: hidden;
 }
 
-.details h4 {
-  margin: 0 0 6px;
-  font-size: 17px;
-}
-
-.details p {
-  margin: 0;
-  font-size: 14px;
-  color: #6e6e73;
+.mat-mdc-header-row,
+.mat-mdc-row,
+.mat-mdc-cell,
+.mat-mdc-header-cell {
+  color: #e6ecff;
 }
 
 .total {
-  margin-top: 30px;
+  margin-top: 26px;
   text-align: right;
-  font-size: 20px;
-  font-weight: 600;
+  font-size: 24px;
+  font-weight: 800;
+  color: #80ffdb;
+}
+
+.actions {
+  margin-top: 16px;
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
 }
